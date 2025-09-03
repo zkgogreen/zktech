@@ -1,0 +1,193 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "projectName": "E-commerce Platform Redesign",
+      "clientName": "TechMart Indonesia",
+      "status": "in-progress",
+      "progress": 65,
+      "startDate": "2024-01-15",
+      "estimatedCompletion": "2024-03-15",
+      "priority": "high",
+      "category": "Web Development",
+      "budget": "Rp 85.000.000",
+      "assignedDeveloper": "Ahmad Rizki",
+      "description": "Redesign dan optimasi platform e-commerce dengan fitur AI recommendation dan sistem inventory terintegrasi",
+      "milestones": [
+        { "name": "UI/UX Design", "completed": true, "dueDate": "2024-01-30" },
+        { "name": "Frontend Development", "completed": true, "dueDate": "2024-02-15" },
+        { "name": "Backend Integration", "completed": false, "dueDate": "2024-02-28" },
+        { "name": "Testing & Deployment", "completed": false, "dueDate": "2024-03-10" }
+      ],
+      "lastUpdate": "2024-02-10",
+      "nextMilestone": "Backend Integration"
+    },
+    {
+      "id": 2,
+      "projectName": "Mobile Banking App",
+      "clientName": "Bank Digital Nusantara",
+      "status": "in-progress",
+      "progress": 40,
+      "startDate": "2024-01-20",
+      "estimatedCompletion": "2024-04-20",
+      "priority": "urgent",
+      "category": "Mobile Development",
+      "budget": "Rp 150.000.000",
+      "assignedDeveloper": "Sari Dewi",
+      "description": "Aplikasi mobile banking dengan fitur biometric authentication, QR payment, dan investment portfolio",
+      "milestones": [
+        { "name": "Security Architecture", "completed": true, "dueDate": "2024-02-05" },
+        { "name": "Core Banking Features", "completed": false, "dueDate": "2024-03-01" },
+        { "name": "Payment Integration", "completed": false, "dueDate": "2024-03-20" },
+        { "name": "Security Testing", "completed": false, "dueDate": "2024-04-10" }
+      ],
+      "lastUpdate": "2024-02-08",
+      "nextMilestone": "Core Banking Features"
+    },
+    {
+      "id": 3,
+      "projectName": "Learning Management System",
+      "clientName": "EduTech Solutions",
+      "status": "queue",
+      "progress": 0,
+      "startDate": "2024-03-01",
+      "estimatedCompletion": "2024-06-01",
+      "queuePosition": 1,
+      "priority": "medium",
+      "category": "Web Development",
+      "budget": "Rp 75.000.000",
+      "assignedDeveloper": "Budi Santoso",
+      "description": "Platform pembelajaran online dengan video streaming, quiz interaktif, dan progress tracking untuk institusi pendidikan",
+      "milestones": [
+        { "name": "System Architecture", "completed": false, "dueDate": "2024-03-15" },
+        { "name": "User Management", "completed": false, "dueDate": "2024-04-01" },
+        { "name": "Content Management", "completed": false, "dueDate": "2024-04-20" },
+        { "name": "Video Streaming", "completed": false, "dueDate": "2024-05-15" }
+      ],
+      "lastUpdate": "2024-02-12",
+      "nextMilestone": "System Architecture"
+    },
+    {
+      "id": 4,
+      "projectName": "Inventory Management System",
+      "clientName": "Retail Chain Indonesia",
+      "status": "review",
+      "progress": 90,
+      "startDate": "2023-12-01",
+      "estimatedCompletion": "2024-02-15",
+      "priority": "high",
+      "category": "Web Development",
+      "budget": "Rp 95.000.000",
+      "assignedDeveloper": "Rina Sari",
+      "description": "Sistem manajemen inventory multi-cabang dengan real-time tracking dan automated reorder system",
+      "milestones": [
+        { "name": "Database Design", "completed": true, "dueDate": "2023-12-15" },
+        { "name": "Core Features", "completed": true, "dueDate": "2024-01-10" },
+        { "name": "Multi-branch Integration", "completed": true, "dueDate": "2024-01-25" },
+        { "name": "User Acceptance Testing", "completed": false, "dueDate": "2024-02-10" }
+      ],
+      "lastUpdate": "2024-02-05",
+      "nextMilestone": "User Acceptance Testing"
+    },
+    {
+      "id": 5,
+      "projectName": "Food Delivery App",
+      "clientName": "QuickBite Startup",
+      "status": "completed",
+      "progress": 100,
+      "startDate": "2023-10-01",
+      "estimatedCompletion": "2024-01-01",
+      "actualCompletion": "2023-12-28",
+      "priority": "medium",
+      "category": "Mobile Development",
+      "budget": "Rp 120.000.000",
+      "assignedDeveloper": "Doni Pratama",
+      "description": "Aplikasi food delivery dengan real-time tracking, multiple payment options, dan rating system",
+      "milestones": [
+        { "name": "App Architecture", "completed": true, "dueDate": "2023-10-15" },
+        { "name": "User Interface", "completed": true, "dueDate": "2023-11-01" },
+        { "name": "Payment Integration", "completed": true, "dueDate": "2023-11-20" },
+        { "name": "Launch & Deployment", "completed": true, "dueDate": "2023-12-15" }
+      ],
+      "lastUpdate": "2023-12-28"
+    },
+    {
+      "id": 6,
+      "projectName": "Healthcare Management Portal",
+      "clientName": "Klinik Sehat Bersama",
+      "status": "queue",
+      "progress": 0,
+      "startDate": "2024-03-15",
+      "estimatedCompletion": "2024-07-15",
+      "queuePosition": 2,
+      "priority": "high",
+      "category": "Web Development",
+      "budget": "Rp 110.000.000",
+      "assignedDeveloper": "Lisa Anggraini",
+      "description": "Portal manajemen klinik dengan appointment booking, medical records, dan billing system terintegrasi",
+      "milestones": [
+        { "name": "Requirements Analysis", "completed": false, "dueDate": "2024-03-30" },
+        { "name": "Database Schema", "completed": false, "dueDate": "2024-04-15" },
+        { "name": "Patient Management", "completed": false, "dueDate": "2024-05-15" },
+        { "name": "Billing Integration", "completed": false, "dueDate": "2024-06-30" }
+      ],
+      "lastUpdate": "2024-02-12",
+      "nextMilestone": "Requirements Analysis"
+    },
+    {
+      "id": 7,
+      "projectName": "CRM System Upgrade",
+      "clientName": "Sales Pro Indonesia",
+      "status": "on-hold",
+      "progress": 25,
+      "startDate": "2024-01-10",
+      "estimatedCompletion": "2024-04-10",
+      "priority": "low",
+      "category": "Web Development",
+      "budget": "Rp 65.000.000",
+      "assignedDeveloper": "Eko Wijaya",
+      "description": "Upgrade sistem CRM legacy dengan fitur automation, analytics dashboard, dan mobile access",
+      "milestones": [
+        { "name": "Legacy System Analysis", "completed": true, "dueDate": "2024-01-25" },
+        { "name": "Data Migration Plan", "completed": false, "dueDate": "2024-02-15" },
+        { "name": "New Features Development", "completed": false, "dueDate": "2024-03-15" },
+        { "name": "Testing & Migration", "completed": false, "dueDate": "2024-04-01" }
+      ],
+      "lastUpdate": "2024-02-01",
+      "nextMilestone": "Data Migration Plan"
+    },
+    {
+      "id": 8,
+      "projectName": "IoT Dashboard Platform",
+      "clientName": "Smart Factory Solutions",
+      "status": "queue",
+      "progress": 0,
+      "startDate": "2024-04-01",
+      "estimatedCompletion": "2024-08-01",
+      "queuePosition": 3,
+      "priority": "medium",
+      "category": "Web Development",
+      "budget": "Rp 140.000.000",
+      "assignedDeveloper": "Agus Setiawan",
+      "description": "Dashboard monitoring IoT devices dengan real-time data visualization, alerts, dan predictive analytics",
+      "milestones": [
+        { "name": "IoT Integration Planning", "completed": false, "dueDate": "2024-04-15" },
+        { "name": "Data Pipeline Setup", "completed": false, "dueDate": "2024-05-01" },
+        { "name": "Dashboard Development", "completed": false, "dueDate": "2024-06-15" },
+        { "name": "Analytics & Alerts", "completed": false, "dueDate": "2024-07-20" }
+      ],
+      "lastUpdate": "2024-02-12",
+      "nextMilestone": "IoT Integration Planning"
+    }
+  ],
+  "summary": {
+    "totalProjects": 8,
+    "activeProjects": 2,
+    "queuedProjects": 3,
+    "completedProjects": 1,
+    "onHoldProjects": 1,
+    "averageProgress": 45,
+    "totalBudget": "Rp 840.000.000",
+    "lastUpdated": "2024-02-12"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "projectTypes": [
+    "Website Development",
+    "Mobile App (Android/iOS)",
+    "E-commerce Platform",
+    "Dashboard/Admin Panel",
+    "API Development",
+    "Custom Software",
+    "Landing Page",
+    "CMS Development",
+    "Database Design",
+    "System Integration"
+  ],
+  "budgetRanges": [
+    "< Rp 5 juta",
+    "Rp 5-10 juta",
+    "Rp 10-25 juta",
+    "Rp 25-50 juta",
+    "Rp 50-100 juta",
+    "Rp 100-250 juta",
+    "> Rp 250 juta"
+  ],
+  "timelineOptions": [
+    "1-2 minggu",
+    "3-4 minggu",
+    "1-2 bulan",
+    "3-4 bulan",
+    "5-6 bulan",
+    "6-12 bulan",
+    "> 1 tahun"
+  ],
+  "featureOptions": [
+    "User Authentication",
+    "Payment Gateway",
+    "Admin Dashboard",
+    "Real-time Chat",
+    "Push Notifications",
+    "API Integration",
+    "Database Design",
+    "Responsive Design",
+    "SEO Optimization",
+    "Analytics Integration",
+    "Multi-language Support",
+    "File Upload/Download",
+    "Email Integration",
+    "Social Media Login",
+    "Search Functionality",
+    "Report Generation",
+    "Data Export/Import",
+    "Security Features",
+    "Performance Optimization",
+    "Third-party Integrations"
+  ],
+  "priorityLevels": [
+    "low",
+    "medium",
+    "high",
+    "urgent"
+  ]
+}

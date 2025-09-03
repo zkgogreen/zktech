@@ -1,0 +1,131 @@
+{
+  "id": "2",
+  "title": "Mobile Banking App",
+  "client": "Bank Digital Nusantara",
+  "status": "queue",
+  "progress": 0,
+  "startDate": "2024-03-01",
+  "estimatedCompletion": "2024-06-01",
+  "budget": "Rp 100-200 juta",
+  "description": "Pengembangan aplikasi mobile banking dengan fitur transfer, pembayaran, investasi, dan manajemen keuangan personal. Aplikasi akan tersedia untuk iOS dan Android dengan keamanan tingkat enterprise.",
+  "features": [
+    "Biometric Authentication",
+    "Real-time Transactions",
+    "Investment Portfolio",
+    "Bill Payment",
+    "QR Code Payment",
+    "Financial Analytics",
+    "Push Notifications",
+    "Offline Mode",
+    "Multi-language Support"
+  ],
+  "priority": "high",
+  "assignedDeveloper": "Sari Dewi",
+  "projectType": "Mobile Application",
+  "milestones": [
+    {
+      "id": "1",
+      "title": "Project Planning & Security Assessment",
+      "description": "Analisis kebutuhan keamanan dan compliance banking",
+      "status": "pending",
+      "dueDate": "2024-03-15"
+    },
+    {
+      "id": "2",
+      "title": "Core Banking Integration",
+      "description": "Integrasi dengan sistem core banking existing",
+      "status": "pending",
+      "dueDate": "2024-04-01"
+    },
+    {
+      "id": "3",
+      "title": "Authentication & Security",
+      "description": "Implementasi biometric dan multi-factor authentication",
+      "status": "pending",
+      "dueDate": "2024-04-15"
+    },
+    {
+      "id": "4",
+      "title": "Transaction Features",
+      "description": "Transfer, payment, dan transaction history",
+      "status": "pending",
+      "dueDate": "2024-05-01"
+    },
+    {
+      "id": "5",
+      "title": "Investment Module",
+      "description": "Portfolio management dan investment tracking",
+      "status": "pending",
+      "dueDate": "2024-05-15"
+    },
+    {
+      "id": "6",
+      "title": "Testing & Security Audit",
+      "description": "Penetration testing dan security audit",
+      "status": "pending",
+      "dueDate": "2024-06-01"
+    }
+  ],
+  "updates": [
+    {
+      "id": "1",
+      "date": "2024-02-20",
+      "title": "Proyek Masuk Antrian",
+      "description": "Proyek mobile banking app telah masuk dalam antrian development. Tim sedang melakukan analisis requirement dan akan segera memulai development.",
+      "type": "system"
+    }
+  ],
+  "files": [
+    {
+      "id": "1",
+      "name": "Banking Requirements.pdf",
+      "type": "document",
+      "url": "#",
+      "uploadDate": "2024-02-18"
+    },
+    {
+      "id": "2",
+      "name": "Security Compliance.pdf",
+      "type": "document",
+      "url": "#",
+      "uploadDate": "2024-02-19"
+    },
+    {
+      "id": "3",
+      "name": "UI/UX Wireframes.fig",
+      "type": "design",
+      "url": "#",
+      "uploadDate": "2024-02-20"
+    }
+  ],
+  "communications": [
+    {
+      "id": "1",
+      "date": "2024-02-18",
+      "from": "System",
+      "message": "Proyek mobile banking app telah diterima dan masuk dalam antrian development. Estimasi mulai pengerjaan: 1 Maret 2024.",
+      "type": "system"
+    },
+    {
+      "id": "2",
+      "date": "2024-02-20",
+      "from": "Sari Dewi",
+      "message": "Halo! Saya Sari, mobile developer yang akan menangani proyek banking app Anda. Saya sedang review requirement dan akan segera menyiapkan development plan.",
+      "type": "developer"
+    },
+    {
+      "id": "3",
+      "date": "2024-02-21",
+      "from": "Client",
+      "message": "Halo Sari! Senang berkenalan. Untuk security compliance, apakah tim sudah familiar dengan standar banking Indonesia?",
+      "type": "client"
+    },
+    {
+      "id": "4",
+      "date": "2024-02-21",
+      "from": "Sari Dewi",
+      "message": "Tentu! Tim kami sudah berpengalaman dengan compliance OJK dan standar keamanan perbankan. Kami akan pastikan semua requirement terpenuhi.",
+      "type": "developer"
+    }
+  ]
+}

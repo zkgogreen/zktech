@@ -1,0 +1,160 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "title": "E-Commerce Platform",
+      "category": "web",
+      "description": "Platform e-commerce lengkap dengan payment gateway, inventory management, dan analytics dashboard.",
+      "image": "/api/placeholder/600/400",
+      "technologies": ["React", "Node.js", "PostgreSQL", "Redis", "Stripe"],
+      "client": "TechMart Indonesia",
+      "duration": "3 bulan",
+      "year": "2024",
+      "results": [
+        "300% peningkatan penjualan online",
+        "50% pengurangan waktu checkout",
+        "99.9% uptime sejak launch"
+      ],
+      "features": [
+        "Multi-vendor marketplace",
+        "Real-time inventory tracking",
+        "Advanced search & filtering",
+        "Mobile-responsive design",
+        "Payment gateway integration"
+      ],
+      "liveUrl": "https://techmart.co.id",
+      "caseStudy": "Klien membutuhkan platform yang dapat handle traffic tinggi saat flash sale. Kami implementasi caching strategy dan load balancing yang optimal."
+    },
+    {
+      "id": 2,
+      "title": "Mobile Banking App",
+      "category": "mobile",
+      "description": "Aplikasi mobile banking dengan fitur transfer, pembayaran, dan investasi yang aman dan user-friendly.",
+      "image": "/api/placeholder/600/400",
+      "technologies": ["React Native", "Node.js", "MongoDB", "JWT", "Biometric Auth"],
+      "client": "Bank Digital Nusantara",
+      "duration": "4 bulan",
+      "year": "2024",
+      "results": [
+        "1M+ downloads dalam 6 bulan",
+        "4.8/5 rating di App Store",
+        "Zero security incidents"
+      ],
+      "features": [
+        "Biometric authentication",
+        "Real-time transaction notifications",
+        "QR code payments",
+        "Investment portfolio tracking",
+        "24/7 customer support chat"
+      ],
+      "liveUrl": "https://play.google.com/store/apps/details?id=com.bankdigital",
+      "caseStudy": "Tantangan utama adalah keamanan dan compliance dengan regulasi OJK. Kami implementasi multi-layer security dan audit trail yang comprehensive."
+    },
+    {
+      "id": 3,
+      "title": "Hospital Management System",
+      "category": "enterprise",
+      "description": "Sistem manajemen rumah sakit terintegrasi untuk patient records, scheduling, dan billing.",
+      "image": "/api/placeholder/600/400",
+      "technologies": ["Vue.js", "Laravel", "MySQL", "Docker", "AWS"],
+      "client": "RS Sehat Sentosa",
+      "duration": "5 bulan",
+      "year": "2023",
+      "results": [
+        "70% pengurangan waktu administrasi",
+        "95% kepuasan pasien",
+        "Zero data loss sejak implementasi"
+      ],
+      "features": [
+        "Patient management system",
+        "Online appointment booking",
+        "Electronic medical records",
+        "Billing & insurance integration",
+        "Doctor scheduling system"
+      ],
+      "liveUrl": "https://rs-sehatsentosa.com",
+      "caseStudy": "Rumah sakit menghadapi masalah antrian panjang dan pencatatan manual. Solusi digital kami meningkatkan efisiensi operasional secara signifikan."
+    },
+    {
+      "id": 4,
+      "title": "Logistics API Platform",
+      "category": "backend",
+      "description": "API platform untuk tracking pengiriman real-time dengan integrasi multiple courier services.",
+      "image": "/api/placeholder/600/400",
+      "technologies": ["Go", "PostgreSQL", "Redis", "Kubernetes", "gRPC"],
+      "client": "LogiTech Solutions",
+      "duration": "2 bulan",
+      "year": "2024",
+      "results": [
+        "1M+ API calls per day",
+        "99.99% API uptime",
+        "50ms average response time"
+      ],
+      "features": [
+        "Real-time tracking API",
+        "Multi-courier integration",
+        "Webhook notifications",
+        "Rate limiting & caching",
+        "Comprehensive documentation"
+      ],
+      "liveUrl": "https://api.logitech-solutions.com",
+      "caseStudy": "Perusahaan logistik membutuhkan API yang dapat handle traffic tinggi dan integrasi dengan berbagai kurir. Kami bangun arsitektur microservices yang scalable."
+    },
+    {
+      "id": 5,
+      "title": "EdTech Learning Platform",
+      "category": "web",
+      "description": "Platform pembelajaran online dengan video streaming, quiz interaktif, dan progress tracking.",
+      "image": "/api/placeholder/600/400",
+      "technologies": ["Next.js", "Python", "Django", "PostgreSQL", "AWS S3"],
+      "client": "EduSmart Academy",
+      "duration": "4 bulan",
+      "year": "2023",
+      "results": [
+        "50K+ active students",
+        "85% course completion rate",
+        "4.7/5 average course rating"
+      ],
+      "features": [
+        "HD video streaming",
+        "Interactive quizzes & assignments",
+        "Progress tracking & analytics",
+        "Discussion forums",
+        "Certificate generation"
+      ],
+      "liveUrl": "https://edusmart-academy.com",
+      "caseStudy": "Platform harus support ribuan concurrent users untuk video streaming. Kami implementasi CDN dan adaptive bitrate streaming untuk optimal performance."
+    },
+    {
+      "id": 6,
+      "title": "IoT Dashboard",
+      "category": "web",
+      "description": "Dashboard monitoring untuk IoT devices dengan real-time data visualization dan alerting system.",
+      "image": "/api/placeholder/600/400",
+      "technologies": ["React", "Node.js", "InfluxDB", "MQTT", "Grafana"],
+      "client": "Smart Factory Solutions",
+      "duration": "3 bulan",
+      "year": "2024",
+      "results": [
+        "1000+ IoT devices monitored",
+        "30% reduction in downtime",
+        "Real-time alerting system"
+      ],
+      "features": [
+        "Real-time data visualization",
+        "Custom dashboard builder",
+        "Automated alerting",
+        "Historical data analysis",
+        "Mobile responsive interface"
+      ],
+      "liveUrl": "https://dashboard.smartfactory.id",
+      "caseStudy": "Factory membutuhkan monitoring real-time untuk ratusan sensor. Kami bangun sistem yang dapat process jutaan data points per hari dengan latency minimal."
+    }
+  ],
+  "stats": {
+    "totalProjects": 50,
+    "happyClients": 35,
+    "yearsExperience": 5,
+    "successRate": 98
+  }
+}

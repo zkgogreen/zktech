@@ -1,0 +1,126 @@
+{
+  "services": [
+    {
+      "icon": "Globe",
+      "title": "Web Development",
+      "description": "Aplikasi web modern dengan teknologi terdepan dan performa optimal",
+      "features": [
+        "Responsive design untuk semua device",
+        "SEO optimization",
+        "Fast loading speed (<3 detik)",
+        "Modern UI/UX design",
+        "Cross-browser compatibility",
+        "Progressive Web App (PWA)",
+        "Content Management System",
+        "E-commerce integration"
+      ],
+      "pricing": "Mulai dari Rp 15.000.000",
+      "duration": "4-8 minggu",
+      "color": "blue"
+    },
+    {
+      "icon": "Smartphone",
+      "title": "Mobile App Development",
+      "description": "Aplikasi mobile native dan cross-platform untuk iOS dan Android",
+      "features": [
+        "Native iOS & Android development",
+        "Cross-platform dengan React Native/Flutter",
+        "Push notifications",
+        "Offline functionality",
+        "App Store & Play Store deployment",
+        "Real-time synchronization",
+        "Biometric authentication",
+        "In-app purchases integration"
+      ],
+      "pricing": "Mulai dari Rp 25.000.000",
+      "duration": "6-12 minggu",
+      "color": "green"
+    },
+    {
+      "icon": "Server",
+      "title": "API & Backend Development",
+      "description": "Backend robust dan scalable dengan arsitektur microservices",
+      "features": [
+        "RESTful API development",
+        "GraphQL implementation",
+        "Database design & optimization",
+        "Authentication & authorization",
+        "Real-time features (WebSocket)",
+        "Microservices architecture",
+        "Third-party integrations",
+        "Cloud deployment (AWS, GCP, Azure)"
+      ],
+      "pricing": "Mulai dari Rp 12.000.000",
+      "duration": "2-6 minggu",
+      "color": "purple"
+    },
+    {
+      "icon": "Bug",
+      "title": "Debugging & Fixing Code",
+      "description": "Perbaikan bug dan optimasi performa aplikasi existing",
+      "features": [
+        "Bug identification & resolution",
+        "Performance optimization",
+        "Security vulnerability fixes",
+        "Legacy code modernization",
+        "Emergency support 24/7"
+      ],
+      "pricing": "Mulai dari Rp 2.500.000",
+      "duration": "1-3 minggu",
+      "color": "red"
+    },
+    {
+      "icon": "Search",
+      "title": "Code Review & Optimization",
+      "description": "Audit kode dan rekomendasi improvement untuk kualitas terbaik",
+      "features": [
+        "Comprehensive code audit",
+        "Performance analysis",
+        "Security assessment",
+        "Best practices recommendations",
+        "Documentation improvement"
+      ],
+      "pricing": "Mulai dari Rp 5.000.000",
+      "duration": "1-2 minggu",
+      "color": "orange"
+    }
+  ],
+  "pricingModels": [
+    {
+      "title": "Per Project",
+      "description": "Harga tetap berdasarkan scope project",
+      "features": [
+        "Fixed price sesuai kesepakatan",
+        "Timeline yang jelas",
+        "Milestone-based payment",
+        "Unlimited revisions (dalam scope)",
+        "3 bulan warranty"
+      ],
+      "bestFor": "Project dengan requirement yang jelas"
+    },
+    {
+      "title": "Per Jam",
+      "description": "Fleksibel untuk project yang dinamis",
+      "features": [
+        "Rp 150.000 - 300.000/jam",
+        "Minimum 20 jam/minggu",
+        "Weekly time tracking report",
+        "Flexible scope changes",
+        "Real-time communication"
+      ],
+      "bestFor": "Project dengan requirement yang berubah"
+    },
+    {
+      "title": "Dedicated Developer",
+      "description": "Developer khusus untuk project jangka panjang",
+      "features": [
+        "Rp 25.000.000 - 45.000.000/bulan",
+        "Full-time commitment",
+        "Direct communication",
+        "Integrated dengan tim Anda",
+        "Long-term partnership"
+      ],
+      "bestFor": "Project besar atau maintenance jangka panjang"
+    }
+  ]
+}

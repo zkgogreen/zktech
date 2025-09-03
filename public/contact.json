@@ -1,0 +1,90 @@
+{
+  "contactInfo": {
+    "address": "Jl. Sudirman No. 123, Jakarta Pusat 10220",
+    "phone": "+62 21 1234 5678",
+    "whatsapp": "+62 812 3456 7890",
+    "email": "hello@zktechno.id",
+    "businessHours": "Senin - Jumat: 09:00 - 18:00 WIB",
+    "responseTime": "< 2 jam"
+  },
+  "formOptions": {
+    "projectTypes": [
+      "Website Development",
+      "Mobile App Development",
+      "E-commerce Platform",
+      "Custom Software",
+      "API Development",
+      "Database Design",
+      "System Integration",
+      "Code Review & Optimization",
+      "Maintenance & Support",
+      "Consultation"
+    ],
+    "budgetRanges": [
+      "< Rp 25 juta",
+      "Rp 25 - 50 juta",
+      "Rp 50 - 100 juta",
+      "Rp 100 - 250 juta",
+      "Rp 250 - 500 juta",
+      "> Rp 500 juta"
+    ],
+    "timelines": [
+      "< 1 bulan",
+      "1 - 3 bulan",
+      "3 - 6 bulan",
+      "6 - 12 bulan",
+      "> 12 bulan",
+      "Belum ditentukan"
+    ],
+    "priorities": [
+      "Kualitas tinggi",
+      "Timeline cepat",
+      "Budget efisien",
+      "Maintenance mudah",
+      "Scalability",
+      "Security"
+    ]
+  },
+  "socialMedia": [
+    {
+      "platform": "LinkedIn",
+      "url": "https://linkedin.com/company/zktechno-id",
+      "icon": "linkedin"
+    },
+    {
+      "platform": "GitHub",
+      "url": "https://github.com/zktechno-id",
+      "icon": "github"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://instagram.com/zktechno.id",
+      "icon": "instagram"
+    },
+    {
+      "platform": "Twitter",
+      "url": "https://twitter.com/zktechno_id",
+      "icon": "twitter"
+    }
+  ],
+  "officeLocations": [
+    {
+      "city": "Jakarta",
+      "address": "Jl. Sudirman No. 123, Jakarta Pusat 10220",
+      "phone": "+62 21 1234 5678",
+      "type": "Head Office"
+    },
+    {
+      "city": "Bandung",
+      "address": "Jl. Dago No. 45, Bandung 40135",
+      "phone": "+62 22 8765 4321",
+      "type": "Branch Office"
+    },
+    {
+      "city": "Surabaya",
+      "address": "Jl. Pemuda No. 67, Surabaya 60271",
+      "phone": "+62 31 9876 5432",
+      "type": "Branch Office"
+    }
+  ]
+}

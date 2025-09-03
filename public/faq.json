@@ -1,0 +1,112 @@
+{
+  "faqs": [
+    {
+      "id": 1,
+      "category": "pricing",
+      "question": "Bagaimana sistem pembayaran yang diterapkan?",
+      "answer": "Kami menerapkan sistem pembayaran bertahap: 30% down payment untuk memulai project, 40% saat milestone tengah tercapai, dan 30% sisanya saat project selesai dan diserahkan. Pembayaran dapat dilakukan via transfer bank, e-wallet, atau cryptocurrency."
+    },
+    {
+      "id": 2,
+      "category": "pricing",
+      "question": "Apakah harga sudah termasuk maintenance?",
+      "answer": "Harga project sudah termasuk warranty support selama 3-6 bulan (tergantung paket) untuk bug fixing dan minor adjustments. Untuk maintenance jangka panjang, tersedia paket maintenance bulanan mulai dari Rp 2.500.000/bulan."
+    },
+    {
+      "id": 3,
+      "category": "pricing",
+      "question": "Apakah ada biaya tersembunyi?",
+      "answer": "Tidak ada biaya tersembunyi sama sekali. Semua biaya sudah termasuk dalam quotation yang kami berikan. Jika ada perubahan scope atau penambahan fitur di tengah project, kami akan diskusikan dan sepakati biaya tambahan terlebih dahulu sebelum implementasi."
+    },
+    {
+      "id": 4,
+      "category": "timeline",
+      "question": "Berapa lama waktu pengerjaan project?",
+      "answer": "Timeline bervariasi berdasarkan kompleksitas: Website sederhana 2-4 minggu, aplikasi mobile 4-8 minggu, sistem enterprise 8-16 minggu. Kami selalu memberikan timeline realistis dan berkomitmen untuk menepati jadwal yang telah disepakati."
+    },
+    {
+      "id": 5,
+      "category": "timeline",
+      "question": "Bagaimana jika project mengalami delay?",
+      "answer": "Jika delay disebabkan oleh kesalahan dari tim kami, tidak ada biaya tambahan dan kami akan bekerja ekstra untuk mengejar keterlambatan. Jika delay karena perubahan requirement dari klien atau faktor eksternal, kami akan adjust timeline dan diskusikan implikasinya."
+    },
+    {
+      "id": 6,
+      "category": "timeline",
+      "question": "Apakah bisa mempercepat timeline project?",
+      "answer": "Ya, kami bisa mempercepat timeline dengan menambah resource developer atau bekerja overtime. Namun ini akan mempengaruhi biaya project. Kami akan berikan opsi dan estimasi biaya tambahan untuk fast-track development."
+    },
+    {
+      "id": 7,
+      "category": "technical",
+      "question": "Teknologi apa saja yang dikuasai tim zktechno?",
+      "answer": "Tim kami menguasai berbagai teknologi modern: Frontend (React, Next.js, Vue.js, Angular), Backend (Node.js, Python Django, PHP Laravel, Java Spring), Mobile (React Native, Flutter), Database (PostgreSQL, MySQL, MongoDB), Cloud (AWS, Google Cloud, Azure), dan DevOps tools."
+    },
+    {
+      "id": 8,
+      "category": "technical",
+      "question": "Apakah source code akan diberikan kepada klien?",
+      "answer": "Ya, 100% source code menjadi milik klien setelah project selesai dan pembayaran lunas. Kami juga menyediakan dokumentasi lengkap, panduan deployment, dan knowledge transfer kepada tim internal klien jika diperlukan."
+    },
+    {
+      "id": 9,
+      "category": "technical",
+      "question": "Bagaimana dengan keamanan data dan privacy?",
+      "answer": "Kami sangat serius dengan keamanan data. Semua tim menandatangani NDA, menggunakan secure development practices, implementasi encryption, regular security audit, dan compliance dengan standar keamanan industri. Data klien tidak akan pernah dibagikan kepada pihak ketiga."
+    },
+    {
+      "id": 10,
+      "category": "support",
+      "question": "Apakah ada support setelah project selesai?",
+      "answer": "Ya, kami memberikan warranty support gratis selama 3-6 bulan (tergantung paket) untuk bug fixing dan minor adjustments. Setelah itu, tersedia paket maintenance bulanan untuk ongoing support, updates, dan feature enhancements."
+    },
+    {
+      "id": 11,
+      "category": "support",
+      "question": "Bagaimana komunikasi selama project berlangsung?",
+      "answer": "Kami menggunakan multiple channel komunikasi: WhatsApp untuk update harian, email untuk dokumentasi formal, video call mingguan untuk review progress, dan project management tools untuk tracking tasks. Klien akan selalu update dengan progress terkini."
+    },
+    {
+      "id": 12,
+      "category": "support",
+      "question": "Apakah bisa konsultasi gratis sebelum memulai project?",
+      "answer": "Tentu! Kami menyediakan konsultasi gratis untuk memahami kebutuhan Anda, memberikan saran teknis, estimasi timeline dan budget. Konsultasi bisa dilakukan via video call, meeting di kantor, atau bahkan site visit untuk project besar."
+    },
+    {
+      "id": 13,
+      "category": "guarantee",
+      "question": "Apa garansi yang diberikan untuk project?",
+      "answer": "Kami memberikan garansi bug-free selama 3-6 bulan, garansi performance sesuai spesifikasi, dan garansi security implementation. Jika ada issue dalam periode garansi, kami akan fix tanpa biaya tambahan."
+    },
+    {
+      "id": 14,
+      "category": "guarantee",
+      "question": "Bagaimana quality assurance yang diterapkan?",
+      "answer": "Kami menerapkan multi-layer QA: code review oleh senior developer, automated testing, manual testing, performance testing, security testing, dan user acceptance testing. Setiap deliverable harus pass semua testing phase sebelum diserahkan ke klien."
+    },
+    {
+      "id": 15,
+      "category": "guarantee",
+      "question": "Apa yang membedakan zktechno dengan kompetitor?",
+      "answer": "Keunggulan kami: tim senior developers dengan 5+ tahun pengalaman, track record 98% project success rate, komunikasi transparan, on-time delivery guarantee, competitive pricing, comprehensive warranty, dan focus pada long-term partnership dengan klien."
+    },
+    {
+      "id": 16,
+      "category": "technical",
+      "question": "Apakah bisa handle project dengan teknologi spesifik yang kami butuhkan?",
+      "answer": "Tim kami sangat adaptable dengan teknologi baru. Jika ada teknologi spesifik yang belum kami kuasai, kami akan learning phase terlebih dahulu atau bring specialist untuk project tersebut. Kami selalu honest tentang capability kami."
+    },
+    {
+      "id": 17,
+      "category": "pricing",
+      "question": "Apakah ada diskon untuk project besar atau long-term?",
+      "answer": "Ya, kami memberikan special pricing untuk: project dengan budget > Rp 100 juta, kontrak dedicated developer > 6 bulan, multiple projects dari klien yang sama, atau partnership jangka panjang. Diskusikan dengan tim sales kami untuk penawaran terbaik."
+    },
+    {
+      "id": 18,
+      "category": "timeline",
+      "question": "Bagaimana proses development yang diterapkan?",
+      "answer": "Kami menggunakan Agile methodology dengan sprint 2 minggu. Proses: requirement gathering → design & prototyping → development sprint → testing → review & feedback → deployment. Klien terlibat aktif dalam setiap phase untuk memastikan hasil sesuai ekspektasi."
+    }
+  ]
+}

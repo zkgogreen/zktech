@@ -1,0 +1,226 @@
+{
+  "testimonials": [
+    {
+      "id": 1,
+      "name": "Andi Wijaya",
+      "position": "CEO",
+      "company": "TechStart Indonesia",
+      "location": "Jakarta",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face",
+      "rating": 5,
+      "category": "web",
+      "testimonial": "zktechno benar-benar mengubah bisnis kami. Aplikasi e-commerce yang mereka bangun meningkatkan penjualan online kami hingga 300% dalam 6 bulan. Tim yang profesional dan hasil yang luar biasa!",
+      "quote": "zktechno benar-benar mengubah bisnis kami. Aplikasi e-commerce yang mereka bangun meningkatkan penjualan online kami hingga 300% dalam 6 bulan.",
+      "project": "E-commerce Platform",
+      "duration": "4 months",
+      "budget": "$15,000",
+      "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face",
+      "results": [
+        "300% increase in online sales",
+        "Improved user experience and conversion rate",
+        "Mobile-responsive design implementation",
+        "Integrated payment gateway solutions"
+      ],
+      "videoTestimonial": false,
+      "date": "2024-01-15",
+      "featured": true
+    },
+    {
+      "id": 2,
+      "name": "Sarah Putri",
+      "position": "Marketing Director",
+      "company": "Digital Agency Pro",
+      "location": "Bandung",
+      "avatar": "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face",
+      "rating": 5,
+      "category": "web",
+      "testimonial": "Kualitas kode yang dihasilkan sangat clean dan well-documented. Tim zktechno juga sangat responsif dalam komunikasi dan selalu on-time dengan deadline. Highly recommended!",
+      "quote": "Kualitas kode yang dihasilkan sangat clean dan well-documented. Tim zktechno juga sangat responsif dalam komunikasi.",
+      "project": "Company Website",
+      "duration": "2 months",
+      "budget": "$8,000",
+      "image": "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face",
+      "results": [
+        "Clean and well-documented code",
+        "On-time delivery with all milestones",
+        "Responsive design implementation",
+        "SEO optimization included"
+      ],
+      "videoTestimonial": false,
+      "date": "2024-02-20",
+      "featured": true
+    },
+    {
+      "id": 3,
+      "name": "Budi Santoso",
+      "position": "CTO",
+      "company": "FinTech Solutions",
+      "location": "Surabaya",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face",
+      "rating": 5,
+      "category": "backend",
+      "testimonial": "Sistem backend yang kompleks untuk aplikasi fintech kami diselesaikan dengan sempurna. Security implementation yang solid dan performance yang excellent. Worth every penny!",
+      "quote": "Sistem backend yang kompleks untuk aplikasi fintech kami diselesaikan dengan sempurna. Security implementation yang solid.",
+      "project": "FinTech Backend System",
+      "duration": "6 months",
+      "budget": "$25,000",
+      "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face",
+      "results": [
+        "Solid security implementation",
+        "Excellent performance optimization",
+        "Complex backend system completed",
+        "Full compliance with financial regulations"
+      ],
+      "videoTestimonial": false,
+      "date": "2024-03-10",
+      "featured": true
+    },
+    {
+      "id": 4,
+      "name": "Maya Sari",
+      "position": "Product Manager",
+      "company": "EduTech Nusantara",
+      "location": "Yogyakarta",
+      "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face",
+      "rating": 5,
+      "category": "mobile",
+      "testimonial": "Mobile app pembelajaran yang dibuat zktechno sangat user-friendly dan performant. Fitur-fitur yang diimplementasikan sesuai dengan requirement dan bahkan lebih baik dari ekspektasi.",
+      "quote": "Mobile app pembelajaran yang dibuat zktechno sangat user-friendly dan performant.",
+      "project": "Educational Mobile App",
+      "duration": "3 months",
+      "budget": "$12,000",
+      "image": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face",
+      "results": [
+        "User-friendly mobile interface",
+        "High performance optimization",
+        "Features exceed expectations",
+        "Cross-platform compatibility"
+      ],
+      "videoTestimonial": false,
+      "date": "2024-01-28",
+      "featured": false
+    },
+    {
+      "id": 5,
+      "name": "Rizki Pratama",
+      "position": "Founder",
+      "company": "Startup Logistics",
+      "location": "Medan",
+      "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face",
+      "rating": 5,
+      "category": "web",
+      "testimonial": "Dari konsultasi awal hingga deployment, zktechno memberikan service yang excellent. Mereka tidak hanya coding, tapi juga memberikan insight bisnis yang valuable.",
+      "quote": "Dari konsultasi awal hingga deployment, zktechno memberikan service yang excellent.",
+      "project": "Logistics Management System",
+      "duration": "5 months",
+      "budget": "$18,000",
+      "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face",
+      "results": [
+        "Excellent end-to-end service",
+        "Valuable business insights provided",
+        "Complete logistics management solution",
+        "Successful deployment and training"
+      ],
+      "videoTestimonial": false,
+      "date": "2024-02-14",
+      "featured": false
+    },
+    {
+      "id": 6,
+      "name": "Linda Kusuma",
+      "position": "Operations Manager",
+      "company": "Retail Chain Indonesia",
+      "location": "Semarang",
+      "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face",
+      "rating": 5,
+      "category": "web",
+      "testimonial": "Sistem inventory management yang dibuat sangat membantu operasional kami. Real-time tracking dan reporting yang akurat. Tim support juga sangat helpful untuk training.",
+      "quote": "Sistem inventory management yang dibuat sangat membantu operasional kami.",
+      "project": "Inventory Management System",
+      "duration": "4 months",
+      "budget": "$14,000",
+      "image": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face",
+      "results": [
+        "Real-time inventory tracking",
+        "Accurate reporting system",
+        "Helpful support and training",
+        "Improved operational efficiency"
+      ],
+      "videoTestimonial": false,
+      "date": "2024-03-05",
+      "featured": false
+    },
+    {
+      "id": 7,
+      "name": "Dedi Kurniawan",
+      "position": "IT Manager",
+      "company": "Manufacturing Corp",
+      "location": "Bekasi",
+      "avatar": "https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?w=100&h=100&fit=crop&crop=face",
+      "rating": 4,
+      "category": "optimization",
+      "testimonial": "Code review dan optimization yang dilakukan zktechno berhasil meningkatkan performance aplikasi legacy kami hingga 60%. Sangat professional dalam handling technical debt.",
+      "quote": "Code review dan optimization yang dilakukan zktechno berhasil meningkatkan performance aplikasi legacy kami hingga 60%.",
+      "project": "Legacy System Optimization",
+      "duration": "3 months",
+      "budget": "$10,000",
+      "image": "https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?w=100&h=100&fit=crop&crop=face",
+      "results": [
+        "60% performance improvement",
+        "Professional technical debt handling",
+        "Comprehensive code review",
+        "Legacy system optimization"
+      ],
+      "videoTestimonial": false,
+      "date": "2024-01-22",
+      "featured": false
+    },
+    {
+      "id": 8,
+      "name": "Sinta Dewi",
+      "position": "Digital Marketing Head",
+      "company": "Fashion Brand",
+      "location": "Bali",
+      "avatar": "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=100&h=100&fit=crop&crop=face",
+      "rating": 5,
+      "category": "web",
+      "testimonial": "Website e-commerce fashion kami sekarang loading super cepat dan mobile-friendly. Conversion rate meningkat signifikan setelah redesign oleh zktechno.",
+      "quote": "Website e-commerce fashion kami sekarang loading super cepat dan mobile-friendly.",
+      "project": "Fashion E-commerce Website",
+      "duration": "3 months",
+      "budget": "$11,000",
+      "image": "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=100&h=100&fit=crop&crop=face",
+      "results": [
+        "Super fast loading speed",
+        "Mobile-friendly design",
+        "Significant conversion rate increase",
+        "Complete website redesign"
+      ],
+      "videoTestimonial": false,
+      "date": "2024-02-28",
+      "featured": false
+    }
+  ],
+  "stats": [
+    {
+      "number": "150+",
+      "label": "Happy Clients",
+      "icon": "Users"
+    },
+    {
+      "number": "4.9/5",
+      "label": "Average Rating",
+      "icon": "Star"
+    },
+    {
+      "number": "200+",
+      "label": "Projects Completed",
+      "icon": "CheckCircle"
+    },
+    {
+      "number": "98%",
+      "label": "Satisfaction Rate",
+      "icon": "TrendingUp"
+    }
+  ]
+}

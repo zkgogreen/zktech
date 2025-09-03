@@ -1,0 +1,214 @@
+{
+  "id": "3",
+  "title": "Corporate Website Redesign",
+  "client": "PT. Teknologi Maju",
+  "status": "completed",
+  "progress": 100,
+  "startDate": "2023-11-01",
+  "estimatedCompletion": "2024-01-15",
+  "actualCompletion": "2024-01-10",
+  "budget": "Rp 25-50 juta",
+  "description": "Redesign website corporate dengan fokus pada user experience, performance optimization, dan SEO. Website baru menggunakan teknologi modern dan responsive design untuk semua device.",
+  "features": [
+    "Responsive Design",
+    "SEO Optimization",
+    "Content Management",
+    "Contact Forms",
+    "Blog System",
+    "Analytics Integration",
+    "Social Media Integration",
+    "Multi-language Support",
+    "Performance Optimization"
+  ],
+  "priority": "medium",
+  "assignedDeveloper": "Budi Santoso",
+  "projectType": "Website Development",
+  "milestones": [
+    {
+      "id": "1",
+      "title": "Design & Planning",
+      "description": "UI/UX design dan content planning",
+      "status": "completed",
+      "dueDate": "2023-11-15",
+      "completedDate": "2023-11-12"
+    },
+    {
+      "id": "2",
+      "title": "Frontend Development",
+      "description": "Implementasi design ke dalam code",
+      "status": "completed",
+      "dueDate": "2023-12-01",
+      "completedDate": "2023-11-28"
+    },
+    {
+      "id": "3",
+      "title": "Content Management System",
+      "description": "Setup CMS dan content migration",
+      "status": "completed",
+      "dueDate": "2023-12-15",
+      "completedDate": "2023-12-12"
+    },
+    {
+      "id": "4",
+      "title": "SEO & Performance Optimization",
+      "description": "Optimasi SEO dan performance website",
+      "status": "completed",
+      "dueDate": "2024-01-05",
+      "completedDate": "2024-01-03"
+    },
+    {
+      "id": "5",
+      "title": "Testing & Launch",
+      "description": "Testing menyeluruh dan go-live",
+      "status": "completed",
+      "dueDate": "2024-01-15",
+      "completedDate": "2024-01-10"
+    }
+  ],
+  "updates": [
+    {
+      "id": "1",
+      "date": "2023-11-01",
+      "title": "Proyek Dimulai",
+      "description": "Tim development telah memulai pengerjaan redesign website corporate. Kick-off meeting telah dilaksanakan.",
+      "type": "milestone"
+    },
+    {
+      "id": "2",
+      "date": "2023-11-12",
+      "title": "Design Approved",
+      "description": "Design UI/UX telah disetujui klien. Siap untuk masuk ke tahap development.",
+      "type": "milestone"
+    },
+    {
+      "id": "3",
+      "date": "2023-11-28",
+      "title": "Frontend Development Complete",
+      "description": "Frontend development telah selesai. Website sudah responsive dan siap untuk integrasi CMS.",
+      "type": "milestone"
+    },
+    {
+      "id": "4",
+      "date": "2023-12-12",
+      "title": "CMS Integration Done",
+      "description": "Content Management System telah terintegrasi. Klien sudah bisa mengelola content secara mandiri.",
+      "type": "milestone"
+    },
+    {
+      "id": "5",
+      "date": "2024-01-03",
+      "title": "Performance Optimization Complete",
+      "description": "Website telah dioptimasi untuk performance dan SEO. Page speed score mencapai 95/100.",
+      "type": "milestone"
+    },
+    {
+      "id": "6",
+      "date": "2024-01-10",
+      "title": "Project Completed Successfully",
+      "description": "Website telah berhasil di-launch dan semua fitur berfungsi dengan baik. Proyek selesai 5 hari lebih cepat dari jadwal.",
+      "type": "milestone"
+    }
+  ],
+  "files": [
+    {
+      "id": "1",
+      "name": "Website Requirements.pdf",
+      "type": "document",
+      "url": "#",
+      "uploadDate": "2023-10-25"
+    },
+    {
+      "id": "2",
+      "name": "UI Design Final.fig",
+      "type": "design",
+      "url": "#",
+      "uploadDate": "2023-11-12"
+    },
+    {
+      "id": "3",
+      "name": "Content Guidelines.pdf",
+      "type": "document",
+      "url": "#",
+      "uploadDate": "2023-11-15"
+    },
+    {
+      "id": "4",
+      "name": "SEO Report.pdf",
+      "type": "document",
+      "url": "#",
+      "uploadDate": "2024-01-03"
+    },
+    {
+      "id": "5",
+      "name": "Performance Report.pdf",
+      "type": "document",
+      "url": "#",
+      "uploadDate": "2024-01-03"
+    },
+    {
+      "id": "6",
+      "name": "Launch Checklist.pdf",
+      "type": "document",
+      "url": "#",
+      "uploadDate": "2024-01-10"
+    }
+  ],
+  "communications": [
+    {
+      "id": "1",
+      "date": "2023-10-25",
+      "from": "System",
+      "message": "Proyek redesign website corporate telah dibuat dan masuk dalam antrian development.",
+      "type": "system"
+    },
+    {
+      "id": "2",
+      "date": "2023-11-01",
+      "from": "Budi Santoso",
+      "message": "Halo! Saya Budi, web developer yang akan menangani redesign website Anda. Saya sudah review requirement dan siap memulai.",
+      "type": "developer"
+    },
+    {
+      "id": "3",
+      "date": "2023-11-02",
+      "from": "Client",
+      "message": "Halo Budi! Terima kasih. Saya ingin memastikan website baru bisa load dengan cepat dan SEO-friendly.",
+      "type": "client"
+    },
+    {
+      "id": "4",
+      "date": "2023-11-02",
+      "from": "Budi Santoso",
+      "message": "Tentu! Performance dan SEO adalah prioritas utama. Target kami page speed 90+ dan SEO score A+.",
+      "type": "developer"
+    },
+    {
+      "id": "5",
+      "date": "2023-11-12",
+      "from": "Budi Santoso",
+      "message": "Design sudah ready untuk review. Mohon feedback untuk bisa lanjut ke development phase.",
+      "type": "developer"
+    },
+    {
+      "id": "6",
+      "date": "2023-11-13",
+      "from": "Client",
+      "message": "Design terlihat sangat bagus! Approved untuk lanjut ke development. Excited untuk melihat hasilnya!",
+      "type": "client"
+    },
+    {
+      "id": "7",
+      "date": "2024-01-10",
+      "from": "Budi Santoso",
+      "message": "Website sudah live! Performance score 95/100 dan SEO grade A+. Terima kasih atas kerjasamanya!",
+      "type": "developer"
+    },
+    {
+      "id": "8",
+      "date": "2024-01-11",
+      "from": "Client",
+      "message": "Luar biasa! Website terlihat amazing dan sangat cepat. Terima kasih Budi dan tim!",
+      "type": "client"
+    }
+  ]
+}

@@ -1,11 +1,32 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ChevronDown } from 'lucide-react';
 
 const Navbar: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [aboutDropdownOpen, setAboutDropdownOpen] = useState(false);
+  const [workDropdownOpen, setWorkDropdownOpen] = useState(false);
+  const aboutDropdownRef = useRef<HTMLDivElement>(null);
+  const workDropdownRef = useRef<HTMLDivElement>(null);
+  
+  // Close dropdowns when clicking outside
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (aboutDropdownRef.current && !aboutDropdownRef.current.contains(event.target as Node)) {
+        setAboutDropdownOpen(false);
+      }
+      if (workDropdownRef.current && !workDropdownRef.current.contains(event.target as Node)) {
+        setWorkDropdownOpen(false);
+      }
+    }
+    
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200">
@@ -25,36 +46,96 @@ const Navbar: React.FC = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-1">
-            <Link href="/about" className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200">
-              About
-            </Link>
+            {/* About Dropdown */}
+            <div className="relative" ref={aboutDropdownRef}>
+              <button 
+                onClick={() => setAboutDropdownOpen(!aboutDropdownOpen)}
+                className="flex items-center text-gray-700 hover:text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200"
+              >
+                About
+                <ChevronDown className={`ml-1 w-4 h-4 transition-transform ${aboutDropdownOpen ? 'rotate-180' : ''}`} />
+              </button>
+              
+              {aboutDropdownOpen && (
+                <div className="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 z-10 border border-gray-200">
+                  <Link 
+                    href="/about" 
+                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600"
+                    onClick={() => setAboutDropdownOpen(false)}
+                  >
+                    About Us
+                  </Link>
+                  <Link 
+                    href="/team" 
+                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600"
+                    onClick={() => setAboutDropdownOpen(false)}
+                  >
+                    Our Team
+                  </Link>
+                  <Link 
+                    href="/testimonials" 
+                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600"
+                    onClick={() => setAboutDropdownOpen(false)}
+                  >
+                    Testimonials
+                  </Link>
+                </div>
+              )}
+            </div>
+            
+            {/* Services */}
             <Link href="/services" className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200">
               Services
             </Link>
-            <Link href="/portfolio" className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200">
-              Portfolio
-            </Link>
+            
+            {/* Work Dropdown */}
+            <div className="relative" ref={workDropdownRef}>
+              <button 
+                onClick={() => setWorkDropdownOpen(!workDropdownOpen)}
+                className="flex items-center text-gray-700 hover:text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200"
+              >
+                Our Work
+                <ChevronDown className={`ml-1 w-4 h-4 transition-transform ${workDropdownOpen ? 'rotate-180' : ''}`} />
+              </button>
+              
+              {workDropdownOpen && (
+                <div className="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 z-10 border border-gray-200">
+                  <Link 
+                    href="/portfolio" 
+                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600"
+                    onClick={() => setWorkDropdownOpen(false)}
+                  >
+                    Portfolio
+                  </Link>
+                  <Link 
+                    href="/progress" 
+                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600"
+                    onClick={() => setWorkDropdownOpen(false)}
+                  >
+                    Progress Tracker
+                  </Link>
+                </div>
+              )}
+            </div>
+            
+            {/* Pricing */}
             <Link href="/pricing" className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200">
               Pricing
             </Link>
-            <Link href="/progress" className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200">
-              Progress
-            </Link>
-            <Link href="/client-portal" className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200">
-              Client Portal
-            </Link>
-            <Link href="/team" className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200">
-              Team
-            </Link>
-            <Link href="/testimonials" className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200">
-              Testimonials
-            </Link>
+            
+            {/* Client Portal telah dihapus */}
+            
+            {/* FAQ */}
             <Link href="/faq" className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200">
               FAQ
             </Link>
+            
+            {/* Contact */}
             <Link href="/contact" className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200">
               Contact
             </Link>
+            
+            {/* Hire Now */}
             <Link href="/hire" className="bg-blue-600 text-white hover:bg-blue-700 hover:shadow-lg px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 transform hover:scale-105">
               Hire Now
             </Link>
@@ -76,13 +157,33 @@ const Navbar: React.FC = () => {
       {isMenuOpen && (
         <div className="md:hidden">
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white/95 backdrop-blur-md border-t border-gray-200 shadow-lg">
-            <Link
-              href="/about"
-              className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 block px-3 py-2 rounded-lg text-base font-medium transition-all duration-200"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              About
-            </Link>
+            {/* About Section */}
+            <div className="border-b border-gray-100 pb-2 mb-2">
+              <div className="text-gray-500 text-xs uppercase font-semibold px-3 mb-1">About Us</div>
+              <Link
+                href="/about"
+                className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 block px-3 py-2 rounded-lg text-base font-medium transition-all duration-200"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                About
+              </Link>
+              <Link
+                href="/team"
+                className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 block px-3 py-2 rounded-lg text-base font-medium transition-all duration-200"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Team
+              </Link>
+              <Link
+                href="/testimonials"
+                className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 block px-3 py-2 rounded-lg text-base font-medium transition-all duration-200"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Testimonials
+              </Link>
+            </div>
+            
+            {/* Services */}
             <Link
               href="/services"
               className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 block px-3 py-2 rounded-lg text-base font-medium transition-all duration-200"
@@ -90,13 +191,27 @@ const Navbar: React.FC = () => {
             >
               Services
             </Link>
-            <Link
-              href="/portfolio"
-              className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 block px-3 py-2 rounded-lg text-base font-medium transition-all duration-200"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Portfolio
-            </Link>
+            
+            {/* Work Section */}
+            <div className="border-b border-gray-100 pb-2 mb-2 mt-2">
+              <div className="text-gray-500 text-xs uppercase font-semibold px-3 mb-1">Our Work</div>
+              <Link
+                href="/portfolio"
+                className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 block px-3 py-2 rounded-lg text-base font-medium transition-all duration-200"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Portfolio
+              </Link>
+              <Link
+                href="/progress"
+                className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 block px-3 py-2 rounded-lg text-base font-medium transition-all duration-200"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Progress Tracker
+              </Link>
+            </div>
+            
+            {/* Other Links */}
             <Link
               href="/pricing"
               className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 block px-3 py-2 rounded-lg text-base font-medium transition-all duration-200"
@@ -104,34 +219,7 @@ const Navbar: React.FC = () => {
             >
               Pricing
             </Link>
-            <Link
-              href="/progress"
-              className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 block px-3 py-2 rounded-lg text-base font-medium transition-all duration-200"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Progress
-            </Link>
-            <Link
-              href="/client-portal"
-              className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 block px-3 py-2 rounded-lg text-base font-medium transition-all duration-200"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Client Portal
-            </Link>
-            <Link
-              href="/team"
-              className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 block px-3 py-2 rounded-lg text-base font-medium transition-all duration-200"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Team
-            </Link>
-            <Link
-              href="/testimonials"
-              className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 block px-3 py-2 rounded-lg text-base font-medium transition-all duration-200"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Testimonials
-            </Link>
+            {/* Client Portal telah dihapus */}
             <Link
               href="/faq"
               className="text-gray-700 hover:text-blue-600 hover:bg-blue-50 block px-3 py-2 rounded-lg text-base font-medium transition-all duration-200"

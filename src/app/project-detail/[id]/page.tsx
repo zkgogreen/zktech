@@ -1,509 +1,427 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useParams, useRouter } from 'next/navigation';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { useParams } from 'next/navigation';
+import { Project, Milestone, Communication, ProjectUpdate, api } from '@/lib/pocketbase';
+import pb from '@/lib/pocketbase';
+import Link from 'next/link';
+import { Calendar, Clock, User, ArrowLeft, ExternalLink, CheckCircle, AlertCircle, MessageSquare } from 'lucide-react';
 
-interface ProjectDetail {
-  id: string;
-  title: string;
-  client: string;
-  status: 'in-progress' | 'queue' | 'review' | 'completed' | 'on-hold';
-  progress: number;
-  startDate: string;
-  estimatedCompletion: string;
-  actualCompletion?: string;
-  budget: string;
-  description: string;
-  features: string[];
-  priority: 'low' | 'medium' | 'high' | 'urgent';
-  assignedDeveloper: string;
-  projectType: string;
-  milestones: {
-    id: string;
-    title: string;
-    description: string;
-    status: 'completed' | 'in-progress' | 'pending';
-    dueDate: string;
-    completedDate?: string;
-  }[];
-  updates: {
-    id: string;
-    date: string;
-    title: string;
-    description: string;
-    type: 'milestone' | 'update' | 'issue' | 'completion';
-  }[];
-  files: {
-    id: string;
-    name: string;
-    type: 'design' | 'document' | 'code' | 'asset';
-    url: string;
-    uploadDate: string;
-  }[];
-  communications: {
-    id: string;
-    date: string;
-    from: string;
-    message: string;
-    type: 'client' | 'developer' | 'system';
-  }[];
-}
-
-export default function ProjectDetailPage() {
+const PublicProjectDetailPage = () => {
   const params = useParams();
-  const router = useRouter();
-  const [project, setProject] = useState<ProjectDetail | null>(null);
+  const projectId = params.id as string;
+
+  const [project, setProject] = useState<Project | null>(null);
+  const [milestones, setMilestones] = useState<Milestone[]>([]);
+  const [communications, setCommunications] = useState<Communication[]>([]);
+  const [updates, setUpdates] = useState<ProjectUpdate[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<'overview' | 'milestones' | 'updates' | 'files' | 'communications'>('overview');
-  const [newMessage, setNewMessage] = useState('');
-  const [sendingMessage, setSendingMessage] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState('overview');
 
   useEffect(() => {
-    // Load project details
-    const loadProjectDetail = async () => {
-      try {
-        // First try to load from a specific project detail JSON
-        const response = await fetch(`/project-detail-${params.id}.json`);
-        if (response.ok) {
-          const data = await response.json();
-          setProject(data);
-        } else {
-          // Fallback: load from progress.json and find matching project
-          const progressResponse = await fetch('/progress.json');
-          const progressData = await progressResponse.json();
-          const foundProject = progressData.projects.find((p: any) => p.id === params.id);
-          
-          if (foundProject) {
-            // Convert progress data to detailed format
-            const detailedProject: ProjectDetail = {
-              ...foundProject,
-              updates: [
-                {
-                  id: '1',
-                  date: '2024-01-15',
-                  title: 'Proyek Dimulai',
-                  description: 'Tim development telah memulai pengerjaan proyek',
-                  type: 'milestone'
-                },
-                {
-                  id: '2',
-                  date: '2024-01-20',
-                  title: 'Progress Update',
-                  description: `Progress saat ini ${foundProject.progress}% selesai`,
-                  type: 'update'
-                }
-              ],
-              files: [
-                {
-                  id: '1',
-                  name: 'Project Requirements.pdf',
-                  type: 'document',
-                  url: '#',
-                  uploadDate: '2024-01-10'
-                },
-                {
-                  id: '2',
-                  name: 'UI Design Mockup.fig',
-                  type: 'design',
-                  url: '#',
-                  uploadDate: '2024-01-12'
-                }
-              ],
-              communications: [
-                {
-                  id: '1',
-                  date: '2024-01-10',
-                  from: 'System',
-                  message: 'Proyek telah dibuat dan masuk dalam antrian development',
-                  type: 'system'
-                },
-                {
-                  id: '2',
-                  date: '2024-01-15',
-                  from: foundProject.assignedDeveloper,
-                  message: 'Halo! Saya akan menjadi developer yang menangani proyek Anda. Mari kita diskusikan detail requirement.',
-                  type: 'developer'
-                }
-              ]
-            };
-            setProject(detailedProject);
-          } else {
-            // Project not found
-            setProject(null);
-          }
-        }
-      } catch (error) {
-        console.error('Error loading project:', error);
-        setProject(null);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    if (params.id) {
-      loadProjectDetail();
+    if (projectId) {
+      fetchProjectData();
     }
-  }, [params.id]);
+  }, [projectId]);
+
+  const fetchProjectData = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+
+      // Fetch project details
+      const result = await api.projects.getById(projectId);
+      if (result.status === 'success') {
+        setProject(result.data);
+      } else {
+        throw new Error(result.message || 'Failed to fetch project');
+      }
+
+      // Fetch milestones (public access)
+      try {
+        const milestonesResult = await pb.collection('milestones').getList(1, 50, {
+          filter: `project = "${projectId}"`,
+          sort: 'order'
+        });
+        setMilestones(milestonesResult.items);
+      } catch (err) {
+        console.log('Milestones not accessible:', err);
+      }
+
+      // Fetch communications (public access)
+      try {
+        const communicationsResult = await pb.collection('communications').getList(1, 50, {
+          filter: `project = "${projectId}"`,
+          sort: '-created'
+        });
+        setCommunications(communicationsResult.items);
+      } catch (err) {
+        console.log('Communications not accessible:', err);
+      }
+
+      // Fetch project updates (public access)
+      try {
+        const updatesResult = await pb.collection('project_updates').getList(1, 50, {
+          filter: `project = "${projectId}"`,
+          sort: '-created'
+        });
+        setUpdates(updatesResult.items);
+      } catch (err) {
+        console.log('Updates not accessible:', err);
+      }
+
+    } catch (error: any) {
+      console.error('Error fetching project data:', error);
+      setError(error.message || 'Failed to load project data');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString('id-ID', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+  };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'completed': return 'bg-green-100 text-green-800';
-      case 'in-progress': return 'bg-blue-100 text-blue-800';
-      case 'queue': return 'bg-yellow-100 text-yellow-800';
-      case 'review': return 'bg-purple-100 text-purple-800';
-      case 'on-hold': return 'bg-red-100 text-red-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'completed': return 'text-green-600 bg-green-100';
+      case 'in-progress': return 'text-blue-600 bg-blue-100';
+      case 'pending': return 'text-yellow-600 bg-yellow-100';
+      case 'on-hold': return 'text-red-600 bg-red-100';
+      default: return 'text-gray-600 bg-gray-100';
     }
   };
 
   const getPriorityColor = (priority: string) => {
     switch (priority) {
-      case 'urgent': return 'bg-red-100 text-red-800';
-      case 'high': return 'bg-orange-100 text-orange-800';
-      case 'medium': return 'bg-yellow-100 text-yellow-800';
-      case 'low': return 'bg-green-100 text-green-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'urgent': return 'text-red-600 bg-red-100';
+      case 'high': return 'text-orange-600 bg-orange-100';
+      case 'medium': return 'text-yellow-600 bg-yellow-100';
+      case 'low': return 'text-green-600 bg-green-100';
+      default: return 'text-gray-600 bg-gray-100';
     }
-  };
-
-  const handleSendMessage = async () => {
-    if (!newMessage.trim()) return;
-    
-    setSendingMessage(true);
-    
-    // Simulate sending message
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    const newCommunication = {
-      id: Date.now().toString(),
-      date: new Date().toISOString().split('T')[0],
-      from: 'Client',
-      message: newMessage,
-      type: 'client' as const
-    };
-    
-    setProject(prev => prev ? {
-      ...prev,
-      communications: [...prev.communications, newCommunication]
-    } : null);
-    
-    setNewMessage('');
-    setSendingMessage(false);
   };
 
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Memuat detail proyek...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading project details...</p>
         </div>
       </div>
     );
   }
 
-  if (!project) {
+  if (error || !project) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">Proyek Tidak Ditemukan</h1>
-          <p className="text-gray-600 mb-6">Proyek dengan ID tersebut tidak ditemukan dalam sistem.</p>
-          <button
-            onClick={() => router.push('/progress')}
-            className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+            {error || 'Project not found'}
+          </div>
+          <Link
+            href="/portfolio"
+            className="inline-flex items-center text-blue-600 hover:text-blue-800"
           >
-            Kembali ke Progress
-          </button>
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back to Portfolio
+          </Link>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-white rounded-lg shadow-sm p-6 mb-6"
-        >
-          <div className="flex items-start justify-between">
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900">{project.title}</h1>
-              <p className="text-gray-600 mt-1">Klien: {project.client}</p>
-              <div className="flex items-center space-x-4 mt-3">
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <div className="bg-white shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-4">
+              <Link
+                href="/portfolio"
+                className="inline-flex items-center text-gray-600 hover:text-gray-900"
+              >
+                <ArrowLeft className="w-5 h-5 mr-2" />
+                Back to Portfolio
+              </Link>
+            </div>
+            <div className="flex items-center space-x-4">
+              <Link
+                href="/login"
+                className="text-blue-600 hover:text-blue-800"
+              >
+                Client Login
+              </Link>
+              <Link
+                href="/contact"
+                className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700"
+              >
+                Contact Us
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Project Header */}
+      <div className="bg-white border-b">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex-1">
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">{project.title}</h1>
+              <p className="text-lg text-gray-600 mb-4">{project.description}</p>
+              <div className="flex flex-wrap items-center gap-4">
                 <span className={`px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(project.status)}`}>
-                  {project.status === 'in-progress' ? 'Sedang Dikerjakan' :
-                   project.status === 'queue' ? 'Dalam Antrian' :
-                   project.status === 'review' ? 'Review' :
-                   project.status === 'completed' ? 'Selesai' : 'Ditunda'}
+                  {project.status}
                 </span>
                 <span className={`px-3 py-1 rounded-full text-sm font-medium ${getPriorityColor(project.priority)}`}>
-                  {project.priority === 'urgent' ? 'Mendesak' :
-                   project.priority === 'high' ? 'Tinggi' :
-                   project.priority === 'medium' ? 'Sedang' : 'Rendah'}
+                  {project.priority} priority
                 </span>
+                <div className="flex items-center text-gray-600">
+                  <Calendar className="w-4 h-4 mr-1" />
+                  <span className="text-sm">{formatDate(project.start_date)}</span>
+                </div>
+                {project.end_date && (
+                  <div className="flex items-center text-gray-600">
+                    <Clock className="w-4 h-4 mr-1" />
+                    <span className="text-sm">Due: {formatDate(project.end_date)}</span>
+                  </div>
+                )}
               </div>
             </div>
-            <button
-              onClick={() => router.push('/progress')}
-              className="text-gray-500 hover:text-gray-700 transition-colors"
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-
-          {/* Progress Bar */}
-          <div className="mt-6">
-            <div className="flex justify-between text-sm text-gray-600 mb-2">
-              <span>Progress</span>
-              <span>{project.progress}%</span>
-            </div>
-            <div className="w-full bg-gray-200 rounded-full h-2">
-              <div
-                className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-                style={{ width: `${project.progress}%` }}
-              ></div>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Tabs */}
-        <div className="bg-white rounded-lg shadow-sm mb-6">
-          <div className="border-b border-gray-200">
-            <nav className="flex space-x-8 px-6">
-              {[
-                { id: 'overview', label: 'Overview' },
-                { id: 'milestones', label: 'Milestone' },
-                { id: 'updates', label: 'Update' },
-                { id: 'files', label: 'File' },
-                { id: 'communications', label: 'Komunikasi' }
-              ].map(tab => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id as any)}
-                  className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
-                    activeTab === tab.id
-                      ? 'border-blue-500 text-blue-600'
-                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </nav>
-          </div>
-
-          <div className="p-6">
-            {/* Overview Tab */}
-            {activeTab === 'overview' && (
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Informasi Proyek</h3>
-                  <div className="space-y-3">
-                    <div>
-                      <span className="text-sm font-medium text-gray-500">Jenis Proyek:</span>
-                      <p className="text-gray-900">{project.projectType}</p>
-                    </div>
-                    <div>
-                      <span className="text-sm font-medium text-gray-500">Budget:</span>
-                      <p className="text-gray-900">{project.budget}</p>
-                    </div>
-                    <div>
-                      <span className="text-sm font-medium text-gray-500">Developer:</span>
-                      <p className="text-gray-900">{project.assignedDeveloper}</p>
-                    </div>
-                    <div>
-                      <span className="text-sm font-medium text-gray-500">Tanggal Mulai:</span>
-                      <p className="text-gray-900">{new Date(project.startDate).toLocaleDateString('id-ID')}</p>
-                    </div>
-                    <div>
-                      <span className="text-sm font-medium text-gray-500">Estimasi Selesai:</span>
-                      <p className="text-gray-900">{new Date(project.estimatedCompletion).toLocaleDateString('id-ID')}</p>
-                    </div>
-                  </div>
+            <div className="mt-6 lg:mt-0 lg:ml-8">
+              <div className="bg-gray-50 rounded-lg p-6 min-w-[200px]">
+                <h3 className="text-sm font-medium text-gray-900 mb-2">Progress</h3>
+                <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                  <div
+                    className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                    style={{ width: `${project.progress || 0}%` }}
+                  ></div>
                 </div>
-                
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Deskripsi</h3>
-                  <p className="text-gray-700 leading-relaxed">{project.description}</p>
-                  
-                  <h3 className="text-lg font-semibold text-gray-900 mt-6 mb-4">Fitur</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {project.features.map((feature, index) => (
-                      <span
-                        key={index}
-                        className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm"
-                      >
-                        {feature}
-                      </span>
-                    ))}
-                  </div>
+                <p className="text-sm text-gray-600">{project.progress || 0}% Complete</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Tabs */}
+      <div className="bg-white border-b">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <nav className="flex space-x-8">
+            {[
+              { id: 'overview', label: 'Overview' },
+              { id: 'milestones', label: `Milestones (${milestones.length})` },
+              { id: 'updates', label: `Updates (${updates.length})` },
+              { id: 'communications', label: `Communications (${communications.length})` }
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`py-4 px-1 border-b-2 font-medium text-sm ${
+                  activeTab === tab.id
+                    ? 'border-blue-500 text-blue-600'
+                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </nav>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {activeTab === 'overview' && (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2">
+              <div className="bg-white rounded-lg shadow p-6 mb-6">
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">Project Details</h2>
+                <div className="prose max-w-none">
+                  <p className="text-gray-600">{project.description}</p>
+                  {project.requirements && (
+                    <div className="mt-4">
+                      <h3 className="text-lg font-medium text-gray-900 mb-2">Requirements</h3>
+                      <p className="text-gray-600">{project.requirements}</p>
+                    </div>
+                  )}
                 </div>
               </div>
-            )}
-
-            {/* Milestones Tab */}
-            {activeTab === 'milestones' && (
-              <div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-6">Milestone Proyek</h3>
+            </div>
+            
+            <div>
+              <div className="bg-white rounded-lg shadow p-6">
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">Project Info</h2>
                 <div className="space-y-4">
-                  {project.milestones.map((milestone, index) => (
-                    <div key={milestone.id} className="flex items-start space-x-4 p-4 border border-gray-200 rounded-lg">
+                  <div>
+                    <label className="text-sm font-medium text-gray-500">Client</label>
+                    <p className="text-gray-900">{project.client_name || 'N/A'}</p>
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium text-gray-500">Budget</label>
+                    <p className="text-gray-900">{project.budget || 'N/A'}</p>
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium text-gray-500">Start Date</label>
+                    <p className="text-gray-900">{formatDate(project.start_date)}</p>
+                  </div>
+                  {project.end_date && (
+                    <div>
+                      <label className="text-sm font-medium text-gray-500">End Date</label>
+                      <p className="text-gray-900">{formatDate(project.end_date)}</p>
+                    </div>
+                  )}
+                  <div>
+                    <label className="text-sm font-medium text-gray-500">Status</label>
+                    <span className={`inline-block px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(project.status)}`}>
+                      {project.status}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'milestones' && (
+          <div className="bg-white rounded-lg shadow">
+            <div className="p-6">
+              <h2 className="text-xl font-semibold text-gray-900 mb-6">Project Milestones</h2>
+              {milestones.length > 0 ? (
+                <div className="space-y-4">
+                  {milestones.map((milestone, index) => (
+                    <div key={milestone.id} className="flex items-start space-x-4 p-4 border rounded-lg">
                       <div className="flex-shrink-0">
-                        <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
-                          milestone.status === 'completed' ? 'bg-green-100 text-green-600' :
-                          milestone.status === 'in-progress' ? 'bg-blue-100 text-blue-600' :
-                          'bg-gray-100 text-gray-400'
-                        }`}>
-                          {milestone.status === 'completed' ? (
-                            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                              <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                            </svg>
-                          ) : (
-                            <span className="text-sm font-medium">{index + 1}</span>
-                          )}
-                        </div>
+                        {milestone.completed ? (
+                          <CheckCircle className="w-6 h-6 text-green-500" />
+                        ) : (
+                          <AlertCircle className="w-6 h-6 text-yellow-500" />
+                        )}
                       </div>
                       <div className="flex-1">
-                        <h4 className="font-medium text-gray-900">{milestone.title}</h4>
-                        <p className="text-gray-600 text-sm mt-1">{milestone.description}</p>
-                        <div className="flex items-center space-x-4 mt-2 text-sm text-gray-500">
-                          <span>Due: {new Date(milestone.dueDate).toLocaleDateString('id-ID')}</span>
-                          {milestone.completedDate && (
-                            <span>Selesai: {new Date(milestone.completedDate).toLocaleDateString('id-ID')}</span>
+                        <h3 className="text-lg font-medium text-gray-900">{milestone.title}</h3>
+                        <p className="text-gray-600 mt-1">{milestone.description}</p>
+                        <div className="flex items-center mt-2 text-sm text-gray-500">
+                          <Calendar className="w-4 h-4 mr-1" />
+                          <span>Due: {formatDate(milestone.due_date)}</span>
+                          {milestone.completed && milestone.completed_date && (
+                            <span className="ml-4 text-green-600">
+                              Completed: {formatDate(milestone.completed_date)}
+                            </span>
                           )}
                         </div>
                       </div>
-                      <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                        milestone.status === 'completed' ? 'bg-green-100 text-green-800' :
-                        milestone.status === 'in-progress' ? 'bg-blue-100 text-blue-800' :
-                        'bg-gray-100 text-gray-800'
-                      }`}>
-                        {milestone.status === 'completed' ? 'Selesai' :
-                         milestone.status === 'in-progress' ? 'Dikerjakan' : 'Pending'}
-                      </span>
                     </div>
                   ))}
                 </div>
-              </div>
-            )}
+              ) : (
+                <p className="text-gray-500 text-center py-8">No milestones available for this project.</p>
+              )}
+            </div>
+          </div>
+        )}
 
-            {/* Updates Tab */}
-            {activeTab === 'updates' && (
-              <div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-6">Update Proyek</h3>
+        {activeTab === 'updates' && (
+          <div className="bg-white rounded-lg shadow">
+            <div className="p-6">
+              <h2 className="text-xl font-semibold text-gray-900 mb-6">Project Updates</h2>
+              {updates.length > 0 ? (
+                <div className="space-y-6">
+                  {updates.map((update) => (
+                    <div key={update.id} className="border-l-4 border-blue-500 pl-4">
+                      <div className="flex items-center justify-between mb-2">
+                        <h3 className="text-lg font-medium text-gray-900">{update.title}</h3>
+                        <span className="text-sm text-gray-500">{formatDate(update.created)}</span>
+                      </div>
+                      <p className="text-gray-600">{update.content}</p>
+                      {update.progress_percentage !== undefined && (
+                        <div className="mt-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="text-gray-500">Progress</span>
+                            <span className="text-gray-900">{update.progress_percentage}%</span>
+                          </div>
+                          <div className="w-full bg-gray-200 rounded-full h-2 mt-1">
+                            <div
+                              className="bg-blue-600 h-2 rounded-full"
+                              style={{ width: `${update.progress_percentage}%` }}
+                            ></div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-gray-500 text-center py-8">No updates available for this project.</p>
+              )}
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'communications' && (
+          <div className="bg-white rounded-lg shadow">
+            <div className="p-6">
+              <h2 className="text-xl font-semibold text-gray-900 mb-6">Communications</h2>
+              {communications.length > 0 ? (
                 <div className="space-y-4">
-                  {project.updates.map(update => (
-                    <div key={update.id} className="border-l-4 border-blue-500 pl-4 py-2">
-                      <div className="flex items-center justify-between">
-                        <h4 className="font-medium text-gray-900">{update.title}</h4>
-                        <span className="text-sm text-gray-500">{new Date(update.date).toLocaleDateString('id-ID')}</span>
+                  {communications.map((comm) => (
+                    <div key={comm.id} className="p-4 border rounded-lg">
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center space-x-2">
+                          <MessageSquare className="w-5 h-5 text-gray-400" />
+                          <span className="font-medium text-gray-900">{comm.type}</span>
+                        </div>
+                        <span className="text-sm text-gray-500">{formatDate(comm.created)}</span>
                       </div>
-                      <p className="text-gray-600 mt-1">{update.description}</p>
-                      <span className={`inline-block mt-2 px-2 py-1 rounded-full text-xs font-medium ${
-                        update.type === 'milestone' ? 'bg-green-100 text-green-800' :
-                        update.type === 'update' ? 'bg-blue-100 text-blue-800' :
-                        update.type === 'issue' ? 'bg-red-100 text-red-800' :
-                        'bg-purple-100 text-purple-800'
-                      }`}>
-                        {update.type === 'milestone' ? 'Milestone' :
-                         update.type === 'update' ? 'Update' :
-                         update.type === 'issue' ? 'Issue' : 'Completion'}
-                      </span>
+                      <h3 className="text-lg font-medium text-gray-900 mb-2">{comm.subject}</h3>
+                      <p className="text-gray-600">{comm.content}</p>
+                      {comm.sender && (
+                        <div className="mt-2 text-sm text-gray-500">
+                          From: {comm.sender}
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>
-              </div>
-            )}
+              ) : (
+                <p className="text-gray-500 text-center py-8">No communications available for this project.</p>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
 
-            {/* Files Tab */}
-            {activeTab === 'files' && (
-              <div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-6">File Proyek</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {project.files.map(file => (
-                    <div key={file.id} className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
-                      <div className="flex items-center space-x-3">
-                        <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
-                          file.type === 'design' ? 'bg-purple-100 text-purple-600' :
-                          file.type === 'document' ? 'bg-blue-100 text-blue-600' :
-                          file.type === 'code' ? 'bg-green-100 text-green-600' :
-                          'bg-gray-100 text-gray-600'
-                        }`}>
-                          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                          </svg>
-                        </div>
-                        <div className="flex-1">
-                          <h4 className="font-medium text-gray-900 text-sm">{file.name}</h4>
-                          <p className="text-gray-500 text-xs mt-1">
-                            {file.type} • {new Date(file.uploadDate).toLocaleDateString('id-ID')}
-                          </p>
-                        </div>
-                      </div>
-                      <button className="w-full mt-3 text-blue-600 hover:text-blue-700 text-sm font-medium">
-                        Download
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Communications Tab */}
-            {activeTab === 'communications' && (
-              <div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-6">Komunikasi</h3>
-                
-                {/* Messages */}
-                <div className="space-y-4 mb-6 max-h-96 overflow-y-auto">
-                  {project.communications.map(comm => (
-                    <div key={comm.id} className={`flex ${comm.type === 'client' ? 'justify-end' : 'justify-start'}`}>
-                      <div className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${
-                        comm.type === 'client' ? 'bg-blue-600 text-white' :
-                        comm.type === 'developer' ? 'bg-gray-200 text-gray-900' :
-                        'bg-yellow-100 text-yellow-800'
-                      }`}>
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-xs font-medium">{comm.from}</span>
-                          <span className="text-xs opacity-75">{new Date(comm.date).toLocaleDateString('id-ID')}</span>
-                        </div>
-                        <p className="text-sm">{comm.message}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Send Message */}
-                <div className="border-t pt-4">
-                  <div className="flex space-x-3">
-                    <input
-                      type="text"
-                      value={newMessage}
-                      onChange={(e) => setNewMessage(e.target.value)}
-                      placeholder="Tulis pesan..."
-                      className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
-                    />
-                    <button
-                      onClick={handleSendMessage}
-                      disabled={!newMessage.trim() || sendingMessage}
-                      className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                    >
-                      {sendingMessage ? 'Mengirim...' : 'Kirim'}
-                    </button>
-                  </div>
-                </div>
-              </div>
-            )}
+      {/* CTA Section */}
+      <div className="bg-blue-600 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
+          <h2 className="text-3xl font-bold mb-4">Interested in Similar Project?</h2>
+          <p className="text-xl mb-8">Let's discuss your project requirements and create something amazing together.</p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              href="/contact"
+              className="bg-white text-blue-600 px-8 py-3 rounded-md font-medium hover:bg-gray-100 transition-colors"
+            >
+              Start Your Project
+            </Link>
+            <Link
+              href="/portfolio"
+              className="border border-white text-white px-8 py-3 rounded-md font-medium hover:bg-blue-700 transition-colors"
+            >
+              View More Projects
+            </Link>
           </div>
         </div>
       </div>
     </div>
   );
-}
+};
+
+export default PublicProjectDetailPage;
